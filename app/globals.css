@@ -3,6 +3,14 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+
+  /* Cores Arigatô */
+  --color-ocean-blue: #4FC3F7;
+  --color-ocean-blue-dark: #0288D1;
+  --color-coral-red: #FF3B30;
+  --color-coral-red-dark: #CC2E24;
+  --color-ocean-50: #E1F5FE;
+  --color-ocean-100: #B3E5FC;
 }
 
 @theme inline {
@@ -10,17 +18,33 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-ocean-blue: #4FC3F7;
+  --color-ocean-blue-dark: #0288D1;
+  --color-coral-red: #FF3B30;
+  --color-coral-red-dark: #CC2E24;
+  --color-ocean-50: #E1F5FE;
+  --color-ocean-100: #B3E5FC;
+  --color-ocean-200: #81D4FA;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  scroll-behavior: smooth;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease-out;
 }
