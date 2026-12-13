@@ -201,6 +201,8 @@ img { max-width: 100%; }
 .cta-copy p { margin: 0; font-size: 18px; line-height: 1.55; color: #ffe9e7; }
 
 /* Footer */
+.footer-info { display: flex; flex-direction: column; gap: 4px; text-align: right; }
+@media (max-width: 640px) { .footer-info { text-align: left; } }
 .footer-row { padding-top: 32px; padding-bottom: 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
 
 /* Mobile pages (/quiz, /lista) */

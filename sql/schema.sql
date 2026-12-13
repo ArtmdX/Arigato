@@ -19,3 +19,14 @@ CREATE TABLE IF NOT EXISTS events (
 
 CREATE INDEX IF NOT EXISTS events_created_at_idx ON events (created_at);
 CREATE INDEX IF NOT EXISTS events_type_created_at_idx ON events (type, created_at);
+
+-- Tentativas de login no /admin, para limitar força bruta. O IP é guardado só como hash.
+CREATE TABLE IF NOT EXISTS login_attempts (
+  id         BIGSERIAL PRIMARY KEY,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  ip_hash    TEXT NOT NULL,
+  success    BOOLEAN NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS login_attempts_created_at_idx ON login_attempts (created_at);
+CREATE INDEX IF NOT EXISTS login_attempts_ip_idx ON login_attempts (ip_hash, created_at);

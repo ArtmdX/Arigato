@@ -11,8 +11,9 @@ function secret() {
   return s;
 }
 
+// A senha entra na chave: trocar ADMIN_PASSWORD invalida todas as sessões abertas.
 function sign(value: string) {
-  return createHmac("sha256", secret()).update(value).digest("base64url");
+  return createHmac("sha256", `${secret()}:${process.env.ADMIN_PASSWORD ?? ""}`).update(value).digest("base64url");
 }
 
 function safeEqual(a: string, b: string) {

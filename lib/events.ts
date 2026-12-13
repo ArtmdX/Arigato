@@ -19,4 +19,5 @@ export const WHATSAPP_BUTTONS: Record<string, string> = {
   hero: "Topo · Quero a lista de produtos",
   produtos: "Linhas de produto · Pedir a lista completa",
   cta_final: "Chamada final · Falar no WhatsApp",
+  rodape: "Rodapé · número do WhatsApp",
 };

@@ -113,3 +113,6 @@
 .login-input:focus { outline: 2px solid var(--a-series); outline-offset: 1px; }
 .login-error { margin: 0; color: var(--a-bad); font-size: 14px; font-weight: 600; }
 .login-form .admin-btn { margin-top: 6px; }
+
+/* Campo-isca anti-robô: fora da tela, mas não display:none (alguns robôs pulam esses) */
+.hp { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
