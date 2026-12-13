@@ -1,33 +1,23 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Archivo, Inter } from "next/font/google";
+import Analytics from "@/components/Analytics";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const archivo = Archivo({ subsets: ["latin"], weight: ["600", "700", "800"], variable: "--font-archivo" });
+const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-inter" });
 
 export const metadata: Metadata = {
-  title: "Arigatô - Distribuidora de Frutos do Mar",
-  description: "Distribuidora premium de frutos do mar frescos. Qualidade, tradição e sabor.",
+  title: "Arigatô Pescados · Atendimento comercial",
+  description:
+    "Pescados Arigatô direto para restaurantes, peixarias e mercados, com atendimento de um representante da sua região pelo WhatsApp.",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+    <html lang="pt-BR" className={`${archivo.variable} ${inter.variable}`}>
+      <body>
         {children}
+        <Analytics />
       </body>
     </html>
   );
